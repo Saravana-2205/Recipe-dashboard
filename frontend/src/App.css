@@ -1,0 +1,369 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* APP BACKGROUND */
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: #111827;
+}
+
+.container {
+  padding: 40px 60px;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  padding: 25px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+/* STATS */
+
+.stats-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(10px);
+  padding: 20px 30px;
+  border-radius: 18px;
+  color: white;
+  min-width: 180px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.stat-card p {
+  margin-top: 8px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* FILTERS */
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.filter-group input,
+.filter-group select {
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 50px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  background: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: 0.3s ease;
+}
+
+.filter-group input {
+  width: 240px;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.4);
+}
+
+.theme-toggle {
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: white;
+  transition: 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+}
+
+/* RECIPE GRID */
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+/* RECIPE CARD */
+
+.recipe-card {
+  position: relative;
+  padding: 28px;
+  border-radius: 24px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.4s ease;
+  background: linear-gradient(135deg, #ffffff, #f3f4ff);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+.recipe-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, #7c3aed, #f472b6);
+}
+
+.recipe-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 35px 80px rgba(124, 58, 237, 0.4);
+}
+
+.active-card {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: white;
+  transform: scale(1.05);
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,0.6),
+    0 30px 80px rgba(124,58,237,0.6);
+}
+
+.active-card .recipe-title,
+.active-card .recipe-cuisine,
+.active-card .card-info {
+  color: white;
+}
+
+.recipe-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.recipe-cuisine {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #6d28d9;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-top: 12px;
+  color: #4b5563;
+}
+
+/* PAGINATION */
+
+.pagination {
+  margin-top: 40px;
+  display: flex;
+  gap: 15px;
+}
+
+.pagination button {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  background: #9ca3af;
+}
+
+/* MODAL */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 650px;
+  max-width: 95%;
+  background: white;
+  padding: 40px;
+  border-radius: 28px;
+  z-index: 1000;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  border: none;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* RATING BADGE */
+
+.rating-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+.rating-badge .stars {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  line-height: 1;
+  color: white;
+}
+
+/* INFO GRID */
+
+.divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 25px 0;
+}
+
+.modal-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.info-box {
+  padding: 18px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.info-box:hover {
+  transform: translateY(-5px);
+}
+
+.info-box.prep {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1e3a8a;
+}
+
+.info-box.cook {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #7f1d1d;
+}
+
+.info-box.total {
+  background: linear-gradient(135deg, #fef9c3, #fde68a);
+  color: #92400e;
+}
+
+.info-box.serves {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  color: #065f46;
+}
+
+/* DESCRIPTION */
+
+.modal-description {
+  margin-top: 25px;
+}
+
+.modal-description p {
+  line-height: 1.6;
+}
+
+/* DARK MODE */
+
+.dark {
+  background: #0f172a;
+  color: white;
+}
+
+.dark .recipe-card {
+  background: #1e293b;
+  color: white;
+}
+
+.dark .modal {
+  background: #1e293b;
+  color: white;
+}
+.page-label {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-left: 6px;
+}
+.dark .page-label {
+  opacity: 0.7;
+}
+
+
+.dark .info-box {
+  background: #334155;
+  color: white;
+}
